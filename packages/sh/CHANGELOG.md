@@ -1,5 +1,17 @@
 # Change Log
 
+## 0.21.0
+
+### Minor Changes
+
+- [#541](https://github.com/un-ts/prettier/pull/541) [`4c420c0`](https://github.com/un-ts/prettier/commit/4c420c0023809faa41a9c8f1fb19feab69a1ab9f) Thanks [@jjloneman](https://github.com/jjloneman)! - fix: 🔧 upgrade `sh-syntax` to `^0.8.7`
+
+  - The `zsh` variant no longer changes `"$#"` to `"$"`.
+  - Formatting with a cursor no longer throws.
+  - Node.js 18 or later is now required.
+  - If your project also depends on `sh-syntax` directly, update it to 0.8 too, since loading 0.7 and 0.8 together can break formatting.
+  - Parse errors and syntax tree nodes now use `sh-syntax` 0.8's field names, such as `text` and `pos` instead of `Text` and `Pos`.
+
 ## 0.20.2
 
 ### Patch Changes
