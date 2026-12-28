@@ -12757,7 +12757,7 @@ __metadata:
     "@reteps/dockerfmt": "npm:^0.5.4"
     "@types/common-tags": "npm:^1.8.4"
     common-tags: "npm:^1.8.2"
-    sh-syntax: "npm:^0.7.0"
+    sh-syntax: "npm:^0.8.7"
   peerDependencies:
     prettier: ^3.6.0
   languageName: unknown
@@ -14542,10 +14542,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sh-syntax@npm:^0.7.0":
-  version: 0.7.0
-  resolution: "sh-syntax@npm:0.7.0"
-  checksum: 10c0/04eb1589e59d0d0313d1ca09718e0ae675f4ac74eb915377ff1c44dbdc7814d3917c5d981bff4e26fd0b313c358fd8de38e8838a8bd96f4608284de99c412319
+"sh-syntax@npm:^0.8.7":
+  version: 0.8.7
+  resolution: "sh-syntax@npm:0.8.7"
+  checksum: 10c0/b04e04aea1cce3f60dea49ea38d0330ffde2cf804c69ced0b7bcd74f346a6c558d02d3fea2adf5df822db65a8e7a147ba4aa929dd09fd954020699d18e355503
   languageName: node
   linkType: hard
 
