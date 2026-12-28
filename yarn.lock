@@ -5267,16 +5267,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:*":
-  version: 26.6.12
-  resolution: "@types/node@npm:26.6.12"
-  dependencies:
-    undici-types: "npm:~8.9.0"
-  checksum: 10c0/b14bf7f9c70115e5fb5d908e59546ec1573a3f04b3df49d49f35e1f439871361e52f585c7e4cb1c4d49e4246aa06f6909bce2570b63803eee13ccfa555786d31
-  languageName: node
-  linkType: hard
-
-"@types/node@npm:^24.13.3":
+"@types/node@npm:*, @types/node@npm:^24.13.3":
   version: 24.19.5
   resolution: "@types/node@npm:24.19.5"
   dependencies:
@@ -15398,7 +15389,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unified-engine@npm:^11.0.0":
+"unified-engine@npm:^11.0.0, unified-engine@npm:^11.3.0 || ^12.0.1":
   version: 11.3.0
   resolution: "unified-engine@npm:11.3.0"
   dependencies:
@@ -15422,33 +15413,6 @@ __metadata:
     vfile-statistics: "npm:^3.0.0"
     yaml: "npm:^2.0.0"
   checksum: 10c0/ad557a173cc71da16972010532cba3be8045d610715debabfcc8f823e232011c18de26636c0c81200b21f91ac563d58f5b157df703fa932be20711b57e212d4f
-  languageName: node
-  linkType: hard
-
-"unified-engine@npm:^11.3.0 || ^12.0.1":
-  version: 12.0.1
-  resolution: "unified-engine@npm:12.0.1"
-  dependencies:
-    "@types/debug": "npm:^4.0.0"
-    "@types/is-empty": "npm:^1.0.0"
-    "@types/node": "npm:*"
-    "@types/unist": "npm:^3.0.0"
-    debug: "npm:^4.0.0"
-    extend: "npm:^3.0.0"
-    ignore: "npm:^7.0.0"
-    is-empty: "npm:^1.0.0"
-    is-plain-obj: "npm:^4.0.0"
-    load-plugin: "npm:^7.0.0"
-    minimatch: "npm:^11.0.0"
-    parse-json: "npm:^8.0.0"
-    trough: "npm:^2.0.0"
-    unist-util-inspect: "npm:^8.0.0"
-    vfile: "npm:^6.0.0"
-    vfile-message: "npm:^4.0.0"
-    vfile-reporter: "npm:^8.0.0"
-    vfile-statistics: "npm:^3.0.0"
-    yaml: "npm:^2.0.0"
-  checksum: 10c0/b8d7f81ac9be14fc8e00895cde8397e673486eea41db30717e744e7410250a6133b88ac440592499954a97809c2feffb0d7c37ba7a009362b23f71b6948d6b07
   languageName: node
   linkType: hard
 
