@@ -34,4 +34,18 @@ describe('zsh support (sh-syntax >= 0.6.0)', () => {
 
     expect(output).toContain('${0:A:h:h}')
   })
+
+  // Needs sh-syntax >= 0.8.1, see https://github.com/un-ts/prettier/issues/540
+  it.each(['x="$#"\n', 'echo "count $# and $#"\n', 'echo "$# args"\n'])(
+    'preserves the quoted argument count in %j',
+    async source => {
+      await expect(
+        format(source, {
+          filepath: 'script.zsh',
+          plugins: [sh],
+          variant: LangVariant.LangZsh,
+        }),
+      ).resolves.toBe(source)
+    },
+  )
 })

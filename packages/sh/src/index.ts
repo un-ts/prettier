@@ -39,11 +39,14 @@ export class ShSyntaxParseError<
 
   constructor(err: E) {
     const error = err as ParseError | SyntaxError
-    super(('Text' in error && error.Text) || error.message)
+    super(('text' in error && error.text) || error.message)
     this.cause = err
-    // `error instanceof ParseError` won't not work because the error is thrown wrapped by `synckit`
-    if ('Pos' in error && error.Pos != null && typeof error.Pos === 'object') {
-      this.loc = { start: { column: error.Pos.Col, line: error.Pos.Line } }
+    // `error instanceof ParseError` is unreliable because `sh-syntax` has separate classes for CommonJS and ESM
+    if ('pos' in error && error.pos != null && typeof error.pos === 'object') {
+      // `sh-syntax` columns are 0-based, while Prettier's are 1-based
+      this.loc = {
+        start: { column: error.pos.column + 1, line: error.pos.line },
+      }
     }
   }
 }
@@ -178,8 +181,8 @@ const dockerPrinter: Printer<string> = {
 const shParser: Parser<Node> = {
   astFormat: 'sh',
   hasPragma,
-  locStart: node => node.Pos.Offset,
-  locEnd: node => node.End.Offset,
+  locStart: node => node.start,
+  locEnd: node => node.end,
   async parse(
     text,
     {
