@@ -90,6 +90,18 @@ describe('tombi config', () => {
     })
   })
 
+  it('should only set a line width that Tombi supports', () => {
+    expect(
+      getRules(getTombiConfig({ ...defaults, printWidth: 0 })),
+    ).toMatchObject({ 'line-width': 1 })
+    expect(
+      getRules(getTombiConfig({ ...defaults, printWidth: 255 })),
+    ).toMatchObject({ 'line-width': 255 })
+    expect(
+      getRules(getTombiConfig({ ...defaults, printWidth: 256 })),
+    ).not.toHaveProperty('line-width')
+  })
+
   it('should leave the line width unset when Prettier has none', () => {
     expect(
       getRules(

@@ -40,6 +40,12 @@ describe('prettier core options', () => {
     ).resolves.toBe('table = {a = 1, b = 2}\n')
   })
 
+  it('should not wrap lines when `printWidth` is wider than tombi supports', async () => {
+    const input = `a = [${'1, '.repeat(100)}1]\n`
+
+    await expect(formatToml(input, { printWidth: 1000 })).resolves.toBe(input)
+  })
+
   it('should allow overriding the inherited quote style', async () => {
     await expect(
       formatToml('value = "text"\n', {

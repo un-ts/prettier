@@ -77,7 +77,9 @@ one:
 Prettier's core options are always resolved, so they win over the discovered
 base rules (a matching `[[overrides]]` can still override them, because Tombi
 applies overrides last): a `tombi.toml` `line-width` that differs from
-Prettier's `printWidth` does not change this plugin's output. If you also use the tombi CLI or the VS Code
+Prettier's `printWidth` does not change this plugin's output, unless
+`printWidth` is above `255`: tombi supports no more than that, so a wider value
+is left unset. If you also use the tombi CLI or the VS Code
 extension, set `line-width` in `tombi.toml` to the same value as `printWidth`
 so both produce the same output — with no configuration at all, Prettier
 defaults to `80` while tombi has no line width limit.

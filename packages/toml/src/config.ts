@@ -28,13 +28,20 @@ const RULE_OPTION_NAMES = (
 const toKebabCase = (value: string) =>
   value.replaceAll(/[A-Z]/g, char => `-${char.toLowerCase()}`)
 
+/**
+ * The largest `line-width` Tombi accepts, the smallest is 1. A wider
+ * `printWidth` is left out, as Tombi has no limit without the rule.
+ */
+const MAX_LINE_WIDTH = 255
+
 /** The rules derived from Prettier's own core options. */
 const getCoreRules = (
   options: PrettierOptions,
 ): Record<string, TombiRuleValue> => ({
-  lineWidth: Number.isFinite(options.printWidth)
-    ? options.printWidth
-    : undefined,
+  lineWidth:
+    options.printWidth <= MAX_LINE_WIDTH
+      ? Math.max(options.printWidth, 1)
+      : undefined,
   indentWidth: options.tabWidth,
   indentStyle: options.useTabs ? 'tab' : 'space',
   stringQuoteStyle:
