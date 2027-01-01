@@ -11,7 +11,7 @@
   "workspaces": [
     "packages/*"
   ],
-  "packageManager": "yarn@4.18.1",
+  "packageManager": "yarn@4.19.0",
   "scripts": {
     "build": "run-p 'build:*'",
     "build:r": "r -f cjs",
@@ -33,21 +33,21 @@
     "version": "changeset version && yarn --no-immutable"
   },
   "devDependencies": {
-    "@1stg/browserslist-config": "^2.1.4",
-    "@1stg/common-config": "^16.0.0",
-    "@1stg/postcss-config": "^7.0.0",
-    "@changesets/changelog-github": "^1.0.0",
+    "@1stg/browserslist-config": "^3.0.0",
+    "@1stg/common-config": "^17.0.0",
+    "@1stg/postcss-config": "^8.0.0",
+    "@changesets/changelog-github": "^2.0.0",
     "@changesets/cli": "^3.0.0",
     "@commitlint/cli": "^21.2.1",
     "@mdx-js/rollup": "^3.1.1",
     "@pkgr/rollup": "^7.1.0",
     "@shikijs/rehype": "^4.3.1",
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "@types/node": "^24.13.3",
+    "@stylistic/eslint-plugin": "^6.0.0",
+    "@types/node": "^26.0.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@types/serialize-javascript": "^5.0.4",
-    "@types/web": "^0.0.359",
+    "@types/web": "^0.0.369",
     "@typescript/native": "npm:typescript@^7.0.2",
     "@vitejs/plugin-react-swc": "^4.3.1",
     "@vitest/coverage-istanbul": "^5.0.0",
@@ -80,7 +80,7 @@
     "type-coverage": "^2.29.7",
     "vite": "^8.1.4",
     "vitest": "^5.0.0",
-    "yarn-berry-deduplicate": "^7.1.0"
+    "yarn-berry-deduplicate": "^9.0.0"
   },
   "resolutions": {
     "prettier": "^3.9.4",

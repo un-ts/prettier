@@ -46,7 +46,7 @@
     "prettier": "^3.6.0"
   },
   "dependencies": {
-    "@reteps/dockerfmt": "^0.5.4",
+    "@reteps/dockerfmt": "^1.0.0",
     "sh-syntax": "^0.8.7"
   },
   "devDependencies": {
