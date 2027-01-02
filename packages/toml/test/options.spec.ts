@@ -1,3 +1,7 @@
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+
 import { format } from 'prettier'
 
 import { prettierOptionsDefinitions } from '../src/options.js'
@@ -42,8 +46,18 @@ describe('prettier core options', () => {
 
   it('should not wrap lines when `printWidth` is wider than tombi supports', async () => {
     const input = `a = [${'1, '.repeat(100)}1]\n`
+    // The user's Tombi configuration could set a `line-width`, so use another.
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tombi-print-width-'))
+    fs.writeFileSync(path.join(dir, 'tombi.toml'), '')
+    const filepath = path.join(dir, 'a.toml')
 
-    await expect(formatToml(input, { printWidth: 1000 })).resolves.toBe(input)
+    try {
+      await expect(
+        formatToml(input, { filepath, printWidth: 1000 }),
+      ).resolves.toBe(input)
+    } finally {
+      fs.rmSync(dir, { force: true, recursive: true })
+    }
   })
 
   it('should allow overriding the inherited quote style', async () => {
